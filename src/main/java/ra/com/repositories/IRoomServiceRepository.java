@@ -1,0 +1,8 @@
+package ra.com.repositories;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import ra.com.model.entity.RoomsService;
+
+public interface IRoomServiceRepository extends JpaRepository<RoomsService, Long> {
+   RoomsService findByName(String name);
+}

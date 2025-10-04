@@ -1,0 +1,33 @@
+package ra.com.security.principal;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+import ra.com.model.entity.Customer;
+import ra.com.repositories.ICustomerRepository;
+
+import java.util.Collection;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class CustomUserDetailsService implements UserDetailsService {
+
+    private final ICustomerRepository customerRepository;
+
+    @Override
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+
+        Customer customer = customerRepository.findByEmail(email).orElseThrow(() ->new UsernameNotFoundException("Customer not found"));
+        Collection<? extends GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority(customer.getRole().name()));
+        return CustomUserDetails.builder()
+                .customer(customer)
+                .authorities(authorities)
+                .build();
+
+    }
+}
