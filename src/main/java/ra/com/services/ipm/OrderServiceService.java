@@ -77,4 +77,12 @@ public class OrderServiceService implements IOrderServiceService {
         }
         return null;
     }
+
+    public OrderService getOrderServiceById(Long id) {
+      return orderServiceRepository.findById(id).orElse(null);
+    }
+
+    public List<OrderService> getOrderServiceByReservatonId(Long reservatonId) {
+        return orderServiceRepository.findAllByReservation_Id(reservatonId);
+    }
 }

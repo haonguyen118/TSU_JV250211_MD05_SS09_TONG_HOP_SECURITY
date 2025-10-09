@@ -20,6 +20,7 @@ public class Room {
     private String roomName;
     private String type;
     private Double price;
+    private boolean isEmpty;
     @OneToMany(mappedBy = "room")
     private List<Reservation> reservations;
 

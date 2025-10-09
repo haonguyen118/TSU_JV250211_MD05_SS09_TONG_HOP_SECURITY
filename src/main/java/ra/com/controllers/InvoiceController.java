@@ -23,15 +23,8 @@ public class InvoiceController {
     @PostMapping("/pay/{reservationId}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<?> pay(@PathVariable Long reservationId) {
-        invoiceService.payInvoice(reservationId);
-        return ResponseEntity.ok()
-                .body(
-                        ResponseWrapper.builder()
-                                .status(HttpStatus.OK)
-                                .code(200)
-                                .data("Check out  thành công")
-                                .build()
-                );
+     return invoiceService.payInvoice(reservationId);
+
     }
 
     @GetMapping("/history")
