@@ -2,6 +2,7 @@ package ra.com.controllers;
 
 import lombok.RequiredArgsConstructor;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -18,6 +19,7 @@ import ra.com.security.jwt.JwtService;
 import ra.com.security.principal.CustomUserDetails;
 import ra.com.services.ipm.CustomerService;
 
+@Slf4j
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/auth")
@@ -55,6 +57,7 @@ public class AuthController {
                 .token(token)
                 .customer(userDetails.getCustomer())
                 .build();
+        log.info("Đăng nhập thành công");
         return ResponseEntity.ok().body(
                 ResponseWrapper.builder()
                         .status(HttpStatus.OK)

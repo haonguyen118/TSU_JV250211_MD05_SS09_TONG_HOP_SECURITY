@@ -16,7 +16,7 @@ import java.util.Date;
 @Slf4j
 public class JwtService {
 
-    private Long jwtExpiration = 8640000L;
+    private Long jwtExpiration = 60000L;
 
     private String jwtSecret = "haonguyen_118";
 
@@ -35,6 +35,23 @@ public class JwtService {
     }
 
     //giải mã jwt
+
+    public Date getExpirationFromToken(String token) {
+        // giải mã và lấy subject trong body ra
+        // khởi tạo một đối tượng parser để xử lý token jwt
+        return Jwts.parser()
+                // chỉ định khóa bí mật được sử dụng để ký token,
+                // đảm bảo token được xác minh là hợp lệ
+                .setSigningKey(jwtSecret)
+                //phân tích token đã cung cấp và trả về một đối tượng Claims,
+                // trong đó có chứa thông tin từ token
+                .parseClaimsJws(token)
+                //lấy nội dung của token từ đối tượng Claims
+                .getBody()
+                // trả về thời gian hết hạn của token
+                .getExpiration();
+
+    }
 
     public String getSubjectFromToken(String token) {
         // giải mã và lấy subject trong body ra

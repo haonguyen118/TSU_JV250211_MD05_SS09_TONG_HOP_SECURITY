@@ -26,6 +26,7 @@ public class RoomService implements IRoomService {
             room.setPrice(roomDto.getPrice());
             room.setType(roomDto.getType());
             room.setReservations(null);
+            room.setEmpty(false);
             roomRepository.save(room);
             return room;
         }
@@ -39,6 +40,7 @@ public class RoomService implements IRoomService {
             roomUpdate.setPrice(room.getPrice());
             roomUpdate.setType(room.getType());
             roomUpdate.setReservations(null);
+            roomUpdate.setEmpty(room.isEmpty());
             roomRepository.save(roomUpdate);
             return roomUpdate;
         }
